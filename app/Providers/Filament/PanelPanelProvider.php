@@ -54,6 +54,12 @@ class PanelPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->navigationGroups([
+                'Vision & Missions',
+                'Content Sections',
+                'User Managements',
+            ])
+        ;
     }
 }

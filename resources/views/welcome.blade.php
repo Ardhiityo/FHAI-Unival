@@ -420,12 +420,12 @@
             </div>
             <div class="contact-details">
                 @forelse ($contacts as $contact)
-                    <a href="tel:" '{{ $contact->phone }}'>
+                    <a href="tel:{{ $contact->phone }}">
                         <span class="contact-icon">↗</span>
                         <small>TELEPON</small>
                         <strong>{{ $contact->phone }}</strong>
                     </a>
-                    <a href="mailto:" '{{ $contact->email }}'>
+                    <a href="mailto:{{ $contact->email }}">
                         <span class="contact-icon">↗</span>
                         <small>EMAIL</small>
                         <strong>{{ $contact->email }}</strong>

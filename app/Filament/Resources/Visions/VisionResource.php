@@ -15,12 +15,17 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class VisionResource extends Resource
 {
     protected static ?string $model = Vision::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::Bars3;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocumentList;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Vision & Missions';
+    
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'vision';
 

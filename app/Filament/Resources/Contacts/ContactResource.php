@@ -15,12 +15,17 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ContactResource extends Resource
 {
     protected static ?string $model = Contact::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Phone;
+    
+    protected static string|UnitEnum|null $navigationGroup = 'Content Sections';
+
+    protected static ?string $navigationLabel = 'Contacts Sections';
 
     protected static ?string $recordTitleAttribute = 'email';
 
