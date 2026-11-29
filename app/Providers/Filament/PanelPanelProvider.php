@@ -60,6 +60,6 @@ class PanelPanelProvider extends PanelProvider
                 'Content Sections',
                 'User Managements',
             ])
-        ;
+            ->passwordReset();
     }
 }
