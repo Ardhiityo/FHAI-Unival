@@ -16,6 +16,11 @@ class NewsSectionInfolist
                 TextEntry::make('slug'),
                 TextEntry::make('description')
                     ->columnSpanFull(),
+                TextEntry::make('is_public')
+                    ->label('Status')
+                    ->formatStateUsing(fn (bool $state) => $state ? 'Publish' : 'Draft')
+                    ->badge()
+                    ->color(fn (bool $state) => $state ? 'success' : 'gray'),
                 TextEntry::make('date')
                     ->date(),
                 ImageEntry::make('image_url')

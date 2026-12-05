@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -23,6 +24,13 @@ class UserForm
                         column: 'email',
                         ignoreRecord: true,
                     )
+                    ->required(),
+                Select::make('role')
+                    ->options([
+                        'admin' => 'Admin',
+                        'user' => 'User',
+                    ])
+                    ->columnSpanFull()
                     ->required(),
                 TextInput::make('password')
                     ->columnSpanFull()

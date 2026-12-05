@@ -26,6 +26,12 @@ class NewsSectionsTable
                 TextColumn::make('date')
                     ->date()
                     ->sortable(),
+                TextColumn::make('is_public')
+                    ->label('Status')
+                    ->formatStateUsing(fn (bool $state) => $state ? 'Publish' : 'Draft')
+                    ->badge()
+                    ->color(fn (bool $state) => $state ? 'success' : 'gray')
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

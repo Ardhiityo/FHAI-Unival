@@ -9,6 +9,8 @@ class NewsSectionController extends Controller
 {
     public function show(NewsSection $newsSection): View
     {
+        abort_unless($newsSection->is_public, 404);
+
         return view('news-detail', compact('newsSection'));
     }
 }

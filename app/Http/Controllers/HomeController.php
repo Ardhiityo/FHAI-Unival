@@ -22,7 +22,7 @@ class HomeController extends Controller
         $contacts = Contact::orderBy('id', 'desc')->take(1)->get();
         $visions = Vision::orderBy('id', 'desc')->take(1)->get();
         $missions = Mission::orderBy('id', 'desc')->take(5)->get();
-        $news = NewsSection::orderBy('date', 'desc')->paginate(12);
+        $news = NewsSection::orderBy('date', 'desc')->where('is_public', true)->paginate(12);
 
         return view('welcome', compact(
             'statistic_sections',

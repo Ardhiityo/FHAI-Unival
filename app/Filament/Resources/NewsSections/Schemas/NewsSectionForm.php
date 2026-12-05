@@ -5,6 +5,7 @@ namespace App\Filament\Resources\NewsSections\Schemas;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
@@ -32,6 +33,16 @@ class NewsSectionForm
                     )
                     ->columnSpanFull()
                     ->required(),
+                Select::make('is_public')
+                    ->label('Status')
+                    ->options([
+                        1 => 'Publish',
+                        0 => 'Draft',
+                    ])
+                    ->default(0)
+                    ->required()
+                    ->native(false)
+                    ->columnSpanFull(),
                 RichEditor::make('description')
                     ->required()
                     ->columnSpanFull(),

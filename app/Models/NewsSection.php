@@ -12,5 +12,6 @@ class NewsSection extends Model
         'description',
         'date',
         'image_url',
+        'is_public',
     ];
 }
