@@ -42,7 +42,8 @@ class NewsSectionForm
                     ->default(0)
                     ->required()
                     ->native(false)
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->visible(fn () => auth()->user()?->role === 'admin'),
                 RichEditor::make('description')
                     ->required()
                     ->columnSpanFull(),

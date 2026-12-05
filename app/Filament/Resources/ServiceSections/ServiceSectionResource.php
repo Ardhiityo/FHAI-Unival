@@ -27,6 +27,11 @@ class ServiceSectionResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Content Sections';
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->role === 'admin';
+    }
+
     public static function form(Schema $schema): Schema
     {
         return ServiceSectionForm::configure($schema);

@@ -22,8 +22,13 @@ class ContactResource extends Resource
     protected static ?string $model = Contact::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Phone;
-    
+
     protected static string|UnitEnum|null $navigationGroup = 'Content Sections';
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->role === 'admin';
+    }
 
     protected static ?string $navigationLabel = 'Contacts Sections';
 

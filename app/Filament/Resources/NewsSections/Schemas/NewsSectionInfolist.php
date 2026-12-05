@@ -15,6 +15,7 @@ class NewsSectionInfolist
                 TextEntry::make('title'),
                 TextEntry::make('slug'),
                 TextEntry::make('description')
+                    ->html()
                     ->columnSpanFull(),
                 TextEntry::make('is_public')
                     ->label('Status')

@@ -32,6 +32,11 @@ class UserResource extends Resource
         return UserForm::configure($schema);
     }
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->role === 'admin';
+    }
+
     public static function infolist(Schema $schema): Schema
     {
         return UserInfolist::configure($schema);

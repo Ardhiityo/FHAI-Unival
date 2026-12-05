@@ -24,8 +24,13 @@ class VisionResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocumentList;
 
     protected static string|UnitEnum|null $navigationGroup = 'Vision & Missions';
-    
+
     protected static ?int $navigationSort = 1;
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->role === 'admin';
+    }
 
     protected static ?string $recordTitleAttribute = 'vision';
 
