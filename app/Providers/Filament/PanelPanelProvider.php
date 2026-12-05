@@ -28,6 +28,7 @@ class PanelPanelProvider extends PanelProvider
             ->id('panel')
             ->path('panel')
             ->login()
+            ->profile()
             ->colors([
                 'primary' => Color::Blue,
             ])
