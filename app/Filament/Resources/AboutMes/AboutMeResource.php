@@ -37,7 +37,7 @@ class AboutMeResource extends Resource
         return AboutMeInfolist::configure($schema);
     }
 
-    protected static string|UnitEnum|null $navigationGroup = 'Content Sections';
+    protected static string|UnitEnum|null $navigationGroup = 'About Me';
 
     public static function canViewAny(): bool
     {

@@ -58,6 +58,8 @@ class PanelPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 'Vision & Missions',
+                'About Me',
+                'Statistic',
                 'Content Sections',
                 'User Managements',
             ])

@@ -28,7 +28,7 @@ class StatisticTaglineResource extends Resource
         return auth()->user()?->role === 'admin';
     }
 
-    protected static string|UnitEnum|null $navigationGroup = 'Content Sections';
+    protected static string|UnitEnum|null $navigationGroup = 'Statistic';
 
     public static function form(Schema $schema): Schema
     {

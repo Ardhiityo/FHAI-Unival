@@ -25,7 +25,7 @@ class StatisticSectionResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'title';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Content Sections';
+    protected static string|UnitEnum|null $navigationGroup = 'Statistic';
 
     public static function canViewAny(): bool
     {

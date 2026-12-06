@@ -8,4 +8,6 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateAboutMe extends CreateRecord
 {
     protected static string $resource = AboutMeResource::class;
+
+    protected static bool $canCreateAnother = false;
 }

@@ -8,4 +8,6 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateStatisticTagline extends CreateRecord
 {
     protected static string $resource = StatisticTaglineResource::class;
+
+    protected static bool $canCreateAnother = false;
 }
