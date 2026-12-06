@@ -227,11 +227,16 @@
             </div>
             <div class="about-copy">
                 <p class="eyebrow"><span class="eyebrow-line"></span> TENTANG KAMI</p>
-                <h2>Akademik yang berakar,<br><em>relevan untuk zaman.</em></h2>
-                <p>Fakultas Hukum dan Agama Islam Universitas Al-Khairiyah hadir untuk mencetak generasi yang memahami
-                    hukum, menghidupi nilai keislaman, dan peka terhadap kebutuhan masyarakat.</p>
-                <p>Melalui pembelajaran yang kritis dan lingkungan yang inklusif, kami mempersiapkan lulusan untuk
-                    berkontribusi di ruang publik, lembaga hukum, dan komunitas.</p>
+                @forelse ($about_me as $content)
+                    {!!  $content->title !!}
+                    {!!  $content->description !!}
+                @empty
+                    <h2>Akademik yang berakar,<br><em>relevan untuk zaman.</em></h2>
+                    <p>Fakultas Hukum dan Agama Islam Universitas Al-Khairiyah hadir untuk mencetak generasi yang memahami
+                        hukum, menghidupi nilai keislaman, dan peka terhadap kebutuhan masyarakat.</p>
+                    <p>Melalui pembelajaran yang kritis dan lingkungan yang inklusif, kami mempersiapkan lulusan untuk
+                        berkontribusi di ruang publik, lembaga hukum, dan komunitas.</p>
+                @endforelse
                 <div class="about-points">
                     <span>
                         <b>01</b> Pembelajaran kontekstual
