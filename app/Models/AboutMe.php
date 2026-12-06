@@ -9,6 +9,8 @@ class AboutMe extends Model
     protected $table = 'about_me';
 
     protected $fillable = [
-        'title', 'description',
+        'title',
+        'image_url',
+        'description',
     ];
 }

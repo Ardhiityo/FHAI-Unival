@@ -219,12 +219,26 @@
             @endforelse
         </section>
         <section class="about section-wrap section-space" id="tentang">
-            <div class="about-visual">
-                <div class="about-photo"><img src="./assets/campus-hero.png"
-                        alt="Detail ruang belajar FHAI dengan buku dan simbol keadilan"></div>
-                <div class="about-badge"><span>جامعة</span><strong>AL-KHAIRIYAH</strong><small>EST. 1916</small></div>
-                <span class="about-vertical">FAKULTAS HUKUM &amp; AGAMA ISLAM</span>
-            </div>
+            @forelse ($about_me as $content)
+                <div class="about-visual">
+                    <div class="about-photo">
+                        <img src="{{ Storage::disk('public')->url($content->image_url) }}" alt="about_me">
+                    </div>
+                    <span class="about-vertical">FAKULTAS HUKUM &amp; AGAMA ISLAM</span>
+                </div>
+            @empty
+                <div class="about-visual">
+                    <div class="about-photo">
+                        <img src="./assets/campus-hero.png" alt="Detail ruang belajar FHAI dengan buku dan simbol keadilan">
+                    </div>
+                    <div class="about-badge">
+                        <span>جامعة</span>
+                        <strong>AL-KHAIRIYAH</strong>
+                        <small>EST. 1916</small>
+                    </div>
+                    <span class="about-vertical">FAKULTAS HUKUM &amp; AGAMA ISLAM</span>
+                </div>
+            @endforelse
             <div class="about-copy">
                 <p class="eyebrow"><span class="eyebrow-line"></span> TENTANG KAMI</p>
                 @forelse ($about_me as $content)
