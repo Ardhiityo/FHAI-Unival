@@ -277,11 +277,21 @@
         </section>
         <section class="vision section-space" id="visi">
             <div class="section-wrap vision-grid">
-                <div>
-                    <p class="eyebrow"><span class="eyebrow-line"></span> ARAH &amp; TUJUAN</p>
-                    <h2>Masa depan yang<br><em>kami perjuangkan.</em></h2>
-                    <div class="vision-symbol">۞</div>
-                </div>
+                @forelse ($purposes as $purpose)
+                    <div>
+                        <p class="eyebrow">
+                            <span class="eyebrow-line"></span> ARAH &amp; TUJUAN
+                        </p>
+                        {!! $purpose->purpose !!}
+                        <div class="vision-symbol">۞</div>
+                    </div>
+                @empty
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-line"></span> ARAH &amp; TUJUAN</p>
+                        <h2>Masa depan yang<br><em>kami perjuangkan.</em></h2>
+                        <div class="vision-symbol">۞</div>
+                    </div>
+                @endforelse
                 <div class="vision-content">
                     @forelse ($visions as $vision)
                         <div class="vision-card"><span class="card-index">01 / VISI</span>

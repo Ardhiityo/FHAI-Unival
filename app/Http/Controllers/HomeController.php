@@ -8,6 +8,7 @@ use App\Models\Contact;
 use App\Models\HeroSection;
 use App\Models\Mission;
 use App\Models\NewsSection;
+use App\Models\Purpose;
 use App\Models\ServiceSection;
 use App\Models\StatisticSection;
 use App\Models\StatisticTagline;
@@ -27,11 +28,13 @@ class HomeController extends Controller
         $about_me_points = AboutMePoint::orderBy('id', 'desc')->take(4)->get();
         $about_me = AboutMe::orderBy('id', 'desc')->take(1)->get();
         $visions = Vision::orderBy('id', 'desc')->take(1)->get();
+        $purposes = Purpose::orderBy('id', 'desc')->take(1)->get();
         $missions = Mission::orderBy('id', 'desc')->take(5)->get();
         $news = NewsSection::orderBy('date', 'desc')->where('is_public', true)->paginate(12);
 
         return view('welcome', compact(
             'about_me_points',
+            'purposes',
             'statistic_taglines',
             'statistic_sections',
             'about_me',
