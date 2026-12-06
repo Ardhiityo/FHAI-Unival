@@ -15,6 +15,9 @@ class HeroSectionsTable
     {
         return $table
             ->columns([
+                TextColumn::make('tagline')
+                    ->html()
+                    ->searchable(),
                 TextColumn::make('accreditation')
                     ->searchable(),
                 TextColumn::make('total_industry_partner')

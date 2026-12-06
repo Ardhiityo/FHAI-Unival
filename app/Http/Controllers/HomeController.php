@@ -8,6 +8,7 @@ use App\Models\Mission;
 use App\Models\NewsSection;
 use App\Models\ServiceSection;
 use App\Models\StatisticSection;
+use App\Models\StatisticTagline;
 use App\Models\StudyProgramSection;
 use App\Models\Vision;
 
@@ -17,6 +18,7 @@ class HomeController extends Controller
     {
         $statistic_sections = StatisticSection::orderBy('id', 'desc')->take(3)->get();
         $hero_sections = HeroSection::orderBy('id', 'desc')->take(1)->get();
+        $statistic_taglines = StatisticTagline::orderBy('id', 'desc')->take(1)->get();
         $study_programs = StudyProgramSection::all();
         $services = ServiceSection::all();
         $contacts = Contact::orderBy('id', 'desc')->take(1)->get();
@@ -25,6 +27,7 @@ class HomeController extends Controller
         $news = NewsSection::orderBy('date', 'desc')->where('is_public', true)->paginate(12);
 
         return view('welcome', compact(
+            'statistic_taglines',
             'statistic_sections',
             'hero_sections',
             'study_programs',

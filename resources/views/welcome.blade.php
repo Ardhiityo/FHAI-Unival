@@ -43,15 +43,29 @@
                 </span>
                 <span class="brand-name">Fakultas Hukum Agama Islam<small>UNIVERSITAS AL-KHAIRIYAH</small></span>
             </a>
-            <div class="nav-links" id="nav-links"><a href="#home">Home</a><a href="#tentang">Tentang</a><a
-                    href="#visi">Visi &amp; Misi</a><a href="#program">Program Studi</a><a href="#layanan">Layanan</a><a
-                    href="#berita">Berita</a><a href="#kontak">Contact</a></div>
-            <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button"
-                    aria-label="Aktifkan mode gelap" title="Ubah tema"><span class="theme-icon">☾</span></button><a
-                    class="button button-small nav-apply" href="https://unival.siakadcloud.com/spmbfront/jalur-seleksi"
+            <div class="nav-links" id="nav-links">
+                <a href="#home">Home</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#visi">Visi &amp; Misi</a>
+                <a href="#program">Program Studi</a>
+                <a href="#layanan">Layanan</a>
+                <a href="#berita">Berita</a><a href="#kontak">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap"
+                    title="Ubah tema">
+                    <span class="theme-icon">☾</span>
+                </button>
+                <a class="button button-small nav-apply" href="https://unival.siakadcloud.com/spmbfront/jalur-seleksi"
                     target="_blank">Daftar Sekarang
-                    <span>↗</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu"
-                    aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button></div>
+                    <span>↗</span>
+                </a>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false"
+                    aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </nav>
     </header>
     <main>
@@ -61,9 +75,20 @@
                     <span class="eyebrow-line"></span>
                     UNIVERSITAS AL-KHAIRIYAH · CILEGON
                 </p>
-                <h1>Menguatkan ilmu.<br><em>Menegakkan keadilan.</em></h1>
-                <p class="hero-description">Tempat bertemunya nilai hukum, keislaman, dan kemanusiaan. Bersama kami,
-                    tumbuh menjadi pemimpin yang berilmu dan berintegritas.</p>
+                @forelse ($hero_sections as $hero_section)
+                    {!! $hero_section->tagline !!}
+                    <div class="hero-description">
+                        {!! $hero_section->tagline_description !!}
+                    </div>
+                @empty
+                    <h1>Menguatkan ilmu.<br>
+                        <em>Menegakkan keadilan.</em>
+                    </h1>
+                    <p class="hero-description">
+                        Tempat bertemunya nilai hukum, keislaman, dan kemanusiaan. Bersama kami,
+                        tumbuh menjadi pemimpin yang berilmu dan berintegritas.
+                    </p>
+                @endforelse
                 <div class="hero-actions">
                     <a class="button" href="https://unival.siakadcloud.com/spmbfront/jalur-seleksi" target="_blank">
                         Daftar Sekarang
@@ -107,25 +132,68 @@
                     @endforelse
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="visual-glow"></div>
-                <div class="image-frame"><img src="./assets/campus-hero.png"
-                        alt="Suasana akademik dengan buku hukum dan ornamen islami">
-                    <div class="image-shade"></div>
-                    <div class="image-caption"><span class="caption-kicker">RUANG TUMBUH</span><strong>Ilmu
-                            untuk<br>kemaslahatan.</strong></div>
+            @forelse ($hero_sections as $hero_section)
+                <div class="hero-visual">
+                    <div class="visual-glow"></div>
+                    <div class="image-frame">
+                        <img src="{{ Storage::disk('public')->url($hero_section->image_url) }}" alt="hero-image">
+                        <div class="image-shade"></div>
+                        <div class="image-caption">
+                            <div style="line-height: 0.1;">
+                                <span class="caption-kicker">{{ $hero_section->image_caption }}</span>
+                                {!! $hero_section->image_caption_description !!}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-seal">
+                        <span class="seal-star">✳</span>
+                        <div style="line-height: 0.1;">
+                            {!!  $hero_section->image_tagline_circle !!}
+                        </div>
+                    </div>
+                    <div class="floating-stat">
+                        <span class="stat-icon">✦</span>
+                        <div style="line-height: 0.1;">
+                            {!! $hero_section->image_tagline_box !!}
+                        </div>
+                    </div>
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
                 </div>
-                <div class="floating-seal"><span class="seal-star">✳</span><span>ILMU · ADAB · AMANAH</span></div>
-                <div class="floating-stat"><span class="stat-icon">✦</span>
-                    <div><strong>Berdaya saing</strong><small>Berlandaskan nilai Islami</small></div>
+                <div class="hero-bottom">
+                    <span class="hero-bottom-line"></span>
+                    <span>{!! $hero_section->hero_bottom_tagline !!}</span>
                 </div>
-                <div class="hero-orbit orbit-one"></div>
-                <div class="hero-orbit orbit-two"></div>
-            </div>
-            <div class="hero-bottom">
-                <span class="hero-bottom-line"></span>
-                <span>ILMU · INTEGRITAS · KEMANUSIAAN</span>
-            </div>
+            @empty
+                <div class="hero-visual">
+                    <div class="visual-glow"></div>
+                    <div class="image-frame">
+                        <img src="./assets/campus-hero.png" alt="Suasana akademik dengan buku hukum dan ornamen islami">
+                        <div class="image-shade"></div>
+                        <div class="image-caption">
+                            <span class="caption-kicker">RUANG TUMBUH</span>
+                            <strong>Ilmu untuk<br> kemaslahatan.</strong>
+                        </div>
+                    </div>
+                    <div class="floating-seal">
+                        <span class="seal-star">✳</span>
+                        <span>ILMU · ADAB · AMANAH</span>
+                    </div>
+                    <div class="floating-stat">
+                        <span class="stat-icon">✦</span>
+                        <div>
+                            <strong>Berdaya saing</strong>
+                            <small>Berlandaskan nilai Islami</small>
+                        </div>
+                    </div>
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+                </div>
+                <div class="hero-bottom">
+                    <span class="hero-bottom-line"></span>
+                    <span>ILMU · INTEGRITAS · KEMANUSIAAN</span>
+                </div>
+            @endforelse
         </section>
         <section class="stats section-wrap" aria-label="Statistik fakultas">
             @forelse ($statistic_sections as $statistic_section)
@@ -138,9 +206,17 @@
                 <div class="stat-item"><strong>1.2<span>k</span></strong><span>Mahasiswa aktif</span></div>
                 <div class="stat-item"><strong>38</strong><span>Dosen &amp; akademisi</span></div>
             @endforelse
-            <div class="stat-item stat-quote"><span class="quote-mark">“</span>
-                <p>Pendidikan yang baik melahirkan keberanian untuk berbuat benar.</p>
-            </div>
+            @forelse ($statistic_taglines as $statistic_tagline)
+                <div class="stat-item stat-quote">
+                    <span class="quote-mark">“</span>
+                    {!! $statistic_tagline->tagline !!}
+                </div>
+            @empty
+                <div class="stat-item stat-quote">
+                    <span class="quote-mark"></span>
+                    <p>Pendidikan yang baik melahirkan keberanian untuk berbuat benar.</p>
+                </div>
+            @endforelse
         </section>
         <section class="about section-wrap section-space" id="tentang">
             <div class="about-visual">
