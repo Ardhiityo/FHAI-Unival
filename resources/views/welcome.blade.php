@@ -252,19 +252,27 @@
                         berkontribusi di ruang publik, lembaga hukum, dan komunitas.</p>
                 @endforelse
                 <div class="about-points">
-                    <span>
-                        <b>01</b> Pembelajaran kontekstual
-                    </span>
-                    <span>
-                        <b>02</b> Dosen berpengalaman
-                    </span>
-                    <span>
-                        <b>03</b> Nilai integritas
-                    </span>
-                    <span>
-                        <b>04</b> Nilai Spiritual
-                    </span>
-                </div><a class="text-link" href="#visi">Selengkapnya tentang FHAI <span>↗</span></a>
+                    @forelse ($about_me_points as $about_me_point)
+                        <span>
+                            <b>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</b>
+                            {{ $about_me_point->point }}
+                        </span>
+                    @empty
+                        <span>
+                            <b>01</b> Pembelajaran kontekstual
+                        </span>
+                        <span>
+                            <b>02</b> Dosen berpengalaman
+                        </span>
+                        <span>
+                            <b>03</b> Nilai integritas
+                        </span>
+                        <span>
+                            <b>04</b> Nilai Spiritual
+                        </span>
+                    @endforelse
+                </div>
+                <a class="text-link" href="#visi">Selengkapnya tentang FHAI <span>↗</span></a>
             </div>
         </section>
         <section class="vision section-space" id="visi">

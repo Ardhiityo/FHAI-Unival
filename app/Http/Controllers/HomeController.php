@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AboutMe;
+use App\Models\AboutMePoint;
 use App\Models\Contact;
 use App\Models\HeroSection;
 use App\Models\Mission;
@@ -23,12 +24,14 @@ class HomeController extends Controller
         $study_programs = StudyProgramSection::all();
         $services = ServiceSection::all();
         $contacts = Contact::orderBy('id', 'desc')->take(1)->get();
+        $about_me_points = AboutMePoint::orderBy('id', 'desc')->take(4)->get();
         $about_me = AboutMe::orderBy('id', 'desc')->take(1)->get();
         $visions = Vision::orderBy('id', 'desc')->take(1)->get();
         $missions = Mission::orderBy('id', 'desc')->take(5)->get();
         $news = NewsSection::orderBy('date', 'desc')->where('is_public', true)->paginate(12);
 
         return view('welcome', compact(
+            'about_me_points',
             'statistic_taglines',
             'statistic_sections',
             'about_me',
